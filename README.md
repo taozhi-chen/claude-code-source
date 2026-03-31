@@ -10,6 +10,13 @@ It is preserved strictly for:
 > [!CAUTION]
 > This repository does not claim ownership of the original code and is not an official Anthropic repository.
 
+> [!IMPORTANT]
+> The repository root now contains two parallel folders:
+> - `TypeScript Version/` — the preserved original TypeScript snapshot discussed throughout most of this document
+> - `Rewriting Project Claw Code/` — a Python rewrite / porting workspace derived from that research context
+>
+> Unless stated otherwise, the architecture notes below refer to the archived TypeScript tree, not the repository root itself.
+
 ---
 
 ## Research Background
@@ -45,6 +52,10 @@ Claude Code is Anthropic’s command-line interface for interacting with Claude 
 * Managing workflows
 * Coordinating multiple agents
 
+At the top level, this repository now bundles both:
+* The archived TypeScript snapshot in `TypeScript Version/`
+* The Python rewrite / porting workspace in `Rewriting Project Claw Code/`
+
 ### Snapshot details:
 * **Public exposure date:** 2026-03-31
 * **Language:** TypeScript
@@ -55,8 +66,17 @@ Claude Code is Anthropic’s command-line interface for interacting with Claude 
 ---
 
 ## Directory Structure Overview
+### Current repository layout
 ```text
-src/
+.
+├── README.md
+├── TypeScript Version/            # Original exposed TypeScript snapshot
+└── Rewriting Project Claw Code/   # Python rewrite / compiled porting workspace
+```
+
+### Archived TypeScript snapshot structure (`TypeScript Version/src/`)
+```text
+TypeScript Version/src/
 ├── main.tsx                 # CLI entrypoint and orchestration
 ├── commands.ts              # Slash command registry
 ├── tools.ts                 # Tool registry
@@ -97,6 +117,8 @@ src/
 └── upstreamproxy/           # Proxy configuration
 ```
 ## Architecture Overview
+
+The following sections describe the archived TypeScript snapshot stored in `TypeScript Version/`.
 
 ### 1. Tool System (`src/tools/`)
 Each tool Claude Code can use is implemented as a self-contained module. Every tool defines its input schema, permission requirements, and execution logic.
@@ -176,6 +198,8 @@ Uses Bun’s `bun:bundle` feature flags to completely remove inactive code at bu
 ---
 
 ## Important Files
+Paths below are relative to `TypeScript Version/src/`.
+
 * **`QueryEngine.ts` (~46K lines):** Core LLM engine handling streaming responses, tool-call loops, retries, token tracking, and thinking mode.
 * **`Tool.ts` (~29K lines):** Defines base tool interfaces, schemas, permissions, and progress states.
 * **`commands.ts` (~25K lines):** Registers and executes all slash commands with environment-specific loading.
